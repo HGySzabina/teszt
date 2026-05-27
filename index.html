@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Közös történetalkotó – Dobókockák</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: system-ui, Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #dfe7f2);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .dice-container {
+            display: grid;
+            gap: 20px;
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .dice {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .dice h2 {
+            margin-top: 0;
+        }
+
+        .result {
+            margin: 15px 0;
+            font-size: 20px;
+            font-weight: bold;
+            min-height: 28px;
+        }
+
+        .rolling {
+            animation: shake 0.15s infinite;
+            color: #888;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            50% { transform: rotate(-1deg); }
+            75% { transform: rotate(1deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .reroll {
+            margin-top: 25px;
+            background: #059669;
+        }
+
+        .reroll:hover {
+            background: #047857;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎲 Közös történetalkotó</h1>
+<p>Dobj a kockákkal, és alkossatok történetet!</p>
+
+<div class="dice-container">
+
+    <div class="dice">
+        <h2>👤 Szereplő</h2>
+        <div class="result" id="characterResult">—</div>
+        <button onclick="roll('character')">Dobás</button>
+    </div>
+
+    <div class="dice">
+        <h2>📍 Helyszín</h2>
+        <div class="result" id="locationResult">—</div>
+        <button onclick="roll('location')">Dobás</button>
+    </div>
+
+    <div class="dice">
+        <h2>⚡ Konfliktus</h2>
+        <div class="result" id="conflictResult">—</div>
+        <button onclick="roll('conflict')">Dobás</button>
+    </div>
+
+</div>
+
+<button class="reroll" onclick="rollAll()">🔄 Újra – mindhárom kocka</button>
+
+<footer>
+    Kreatív íráshoz és közös történetalkotáshoz
+</footer>
+
+<script>
+    const data = {
+        character: [
+            "Egy kíváncsi diák",
+            "Egy különc tudós",
+            "Egy bátor lovag",
+            "Egy titokzatos idegen",
+            "Egy beszélő állat",
+            "Egy mesterséges intelligencia",
+            "Egy idős mesemondó",
+            "Egy lázadó tinédzser",
+            "Egy varázsló vagy boszorkány",
+            "Egy hétköznapi ember különleges titokkal"
+        ],
+        location: [
+            "Egy elhagyatott iskola",
+            "Egy sűrű erdő mélye",
+            "Egy futurisztikus város",
+            "Egy kis magyar falu",
+            "Egy űrhajó fedélzete",
+            "Egy föld alatti bunker",
+            "Egy középkori vár",
+            "Egy tengerparti város",
+            "Egy álombeli világ",
+            "Egy párhuzamos univerzum"
+        ],
+        conflict: [
+            "Eltűnik valaki, akit meg kell találni",
+            "Egy titok véletlenül napvilágra kerül",
+            "Versenyfutás az idővel",
+            "Valaki elárulja a főszereplőt",
+            "Egy döntés mindent megváltoztat",
+            "Két világ összeütközik",
+            "Egy tiltott dolgot meg kell szerezni",
+            "Félreértésből komoly baj lesz",
+            "Egy jó szándékú tett rossz következményekkel jár",
+            "A főszereplőnek szembe kell néznie a félelmével"
+        ]
+    };
+
+    function roll(type) {
+        const resultEl = document.getElementById(type + "Result");
+        resultEl.classList.add("rolling");
+
+        let counter = 0;
+        const interval = setInterval(() => {
+            const items = data[type];
+            resultEl.textContent = items[Math.floor(Math.random() * items.length)];
+            counter++;
+        }, 100);
+
+        setTimeout(() => {
+            clearInterval(interval);
+            resultEl.classList.remove("rolling");
+        }, 1000);
+    }
+
+    function rollAll() {
+        roll("character");
+        roll("location");
+        roll("conflict");
+    }
+</script>
+
+</body>
+</html>
